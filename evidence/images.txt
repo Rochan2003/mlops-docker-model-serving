@@ -1,0 +1,11 @@
+$ docker image ls
+REPOSITORY:TAG                  IMAGE ID
+course-lab:measure              b962e38f0a73
+iris-train:latest               8b83c3a122b3
+iris-serve:latest               5d44c76b79e7
+
+Size on disk, measured inside each container as root with du -sxk /. Docker Desktop's
+own DISK USAGE column also counts the compressed layers, so it reads higher.
+  iris-serve:latest         274 MB
+  iris-train:latest        1981 MB
+  course-lab:measure       2913 MB

@@ -1,0 +1,51 @@
+$ docker compose up --build --wait server
+ Image iris-train:latest Building 
+ Image iris-serve:latest Building 
+ Image iris-train:latest Built 
+ Image iris-serve:latest Built 
+ Network iris_default Creating 
+ Network iris_default Created 
+ Volume iris_models Creating 
+ Volume iris_models Created 
+ Container iris-trainer-1 Creating 
+ Container iris-trainer-1 Created 
+ Container iris-server-1 Creating 
+ Container iris-server-1 Created 
+ Container iris-trainer-1 Starting 
+ Container iris-trainer-1 Started 
+ Container iris-trainer-1 Waiting 
+ Container iris-trainer-1 Exited 
+ Container iris-server-1 Starting 
+ Container iris-server-1 Started 
+ Container iris-trainer-1 Waiting 
+ Container iris-server-1 Waiting 
+ Container iris-trainer-1 Exited 
+ Container iris-server-1 Healthy 
+
+$ docker compose ps -a
+NAME             IMAGE               STATUS                    PORTS
+iris-server-1    iris-serve:latest   Up 1 second (healthy)     0.0.0.0:8000->8080/tcp, [::]:8000->8080/tcp
+iris-trainer-1   iris-train:latest   Exited (0) 1 second ago   
+
+$ docker compose run --rm --no-deps smoke-test
+ Container iris-smoke-test-run-78cf2c012f11 Creating 
+ Container iris-smoke-test-run-78cf2c012f11 Created 
+[smoke] PASS  health endpoint answers
+[smoke] PASS  accuracy through the API 0.9667, at training 0.9667
+[smoke] PASS  a request with 3 numbers instead of 4 gets a 400
+
+$ docker compose logs trainer server
+server-1   | [2026-11-30 01:01:43 +0000] [1] [INFO] Starting gunicorn 27.0.1
+server-1   | [2026-11-30 01:01:43 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+server-1   | [2026-11-30 01:01:43 +0000] [1] [INFO] Using worker: sync
+server-1   | [2026-11-30 01:01:43 +0000] [7] [INFO] Booting worker with pid: 7
+server-1   | [2026-11-30 01:01:43 +0000] [17] [INFO] Booting worker with pid: 17
+server-1   | INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+server-1   | INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+server-1   | 127.0.0.1 - - [30/Nov/2026:01:01:44 +0000] "GET /health HTTP/1.1" 200 80 "-" "Python-urllib/3.12"
+server-1   | 172.19.0.3 - - [30/Nov/2026:01:01:45 +0000] "GET /health HTTP/1.1" 200 80 "-" "Python-urllib/3.12"
+server-1   | 172.19.0.3 - - [30/Nov/2026:01:01:45 +0000] "POST /predict HTTP/1.1" 200 2902 "-" "Python-urllib/3.12"
+server-1   | 172.19.0.3 - - [30/Nov/2026:01:01:45 +0000] "POST /predict HTTP/1.1" 400 105 "-" "Python-urllib/3.12"
+trainer-1  | INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+trainer-1  | [train] test accuracy 0.9667 on 30 held out flowers
+trainer-1  | [train] wrote model.tflite (2.6 KB) and model.json to /models
