@@ -1,0 +1,6 @@
+# Only train/ and serve/ go into the images. Everything else stays out of the build context.
+*
+!train/
+!serve/
+**/__pycache__
+**/*.pyc

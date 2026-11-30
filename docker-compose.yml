@@ -1,0 +1,50 @@
+# Trains the model, then serves it, then optionally checks the server from outside.
+#   docker compose up --build --wait server        train, then start the server
+#   docker compose run --rm --no-deps smoke-test   check it
+
+name: iris
+
+services:
+  trainer:
+    build:
+      context: .
+      target: train
+    image: iris-train:latest
+    volumes:
+      - models:/models
+
+  server:
+    build:
+      context: .
+      target: serve
+    image: iris-serve:latest
+    ports:
+      - "8000:8080"
+    volumes:
+      - models:/models:ro
+    depends_on:
+      trainer:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  smoke-test:
+    image: iris-serve:latest
+    command: ["python", "smoke_test.py", "http://server:8080"]
+    volumes:
+      - models:/models:ro
+    depends_on:
+      server:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    profiles:
+      - test
+
+volumes:
+  models:

@@ -1,0 +1,8 @@
+# Pinned to what this was built and tested with.
+# On x86 the CPU only build of TensorFlow is half the download of the default one.
+tensorflow==2.21.0; platform_machine != "x86_64"
+tensorflow-cpu==2.21.0; platform_machine == "x86_64"
+scikit-learn==1.9.1
+# The same runtime the server uses, to check the converted model before it is saved.
+ai-edge-litert==2.4.1
+numpy==2.5.4
