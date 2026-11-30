@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  app:
+    name: App tests against the committed model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run the tests that do not need Docker
+        run: pytest -m "not docker" -v
+      - name: Show the committed measurements
+        run: |
+          python - <<'PY'
+          import json
+          m = json.load(open("evidence/measurements.json"))
+          print(f"measured {m['measured']} on {m['machine']['host']}, median of {m['runs']} runs\n")
+          print(f"{'image':<20}{'disk MB':>10}{'download MB':>14}")
+          for key, v in m["image_size"].items():
+              print(f"{key:<20}{v['disk_mb']:>10}{v['download_mb']:>14}")
+          for title, section in [("rebuild after a code change (s)", "rebuild_after_code_change_s"),
+                                 ("compose up to first answer (s)", "up_to_first_answer_s")]:
+              print(f"\n{title}")
+              for key, v in m[section].items():
+                  print(f"  {key:<20}{v['median']:>8}   runs {v['runs']}")
+          PY
+
+  containers:
+    name: Build, train, serve and test the containers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Build both images
+        run: docker compose build
+      - name: Train, then start the server once training succeeds
+        run: docker compose up --wait server
+      - name: Smoke test from a separate container
+        run: docker compose run --rm --no-deps smoke-test
+      - name: Container tests, including predictions against the ones recorded on arm64
+        run: |
+          pip install -r requirements-dev.txt
+          pytest -m docker -v
+      - name: Image sizes on this runner
+        if: always()
+        run: |
+          echo "| image | size on disk |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for image in iris-serve:latest iris-train:latest; do
+            kb=$(docker run --rm --user root --entrypoint sh "$image" -c 'du -sxk / | cut -f1')
+            echo "| $image | $((kb / 1024)) MB |" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Save the compose logs
+        if: always()
+        run: docker compose logs --no-color > compose.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compose-log
+          path: compose.log
+      - name: Stop everything
+        if: always()
+        run: docker compose down -v
