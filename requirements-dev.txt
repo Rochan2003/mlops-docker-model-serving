@@ -1,0 +1,4 @@
+# For running the tests and the measurement scripts on your own machine, not in the images.
+-r serve/requirements.txt
+pytest==9.2.0
+matplotlib==3.11.2

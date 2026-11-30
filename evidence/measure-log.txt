@@ -1,0 +1,24 @@
+building this repo's images
+building the course image and a slim base version of it
+size course: {'image': 'course-lab:measure', 'disk_mb': 2913.2, 'download_mb': 1025.6}
+size course_slim_base: {'image': 'course-lab-slim:measure', 'disk_mb': 1936.9, 'download_mb': 692.7}
+size serve: {'image': 'iris-serve:latest', 'disk_mb': 274.3, 'download_mb': 80.6}
+size train: {'image': 'iris-train:latest', 'disk_mb': 1981.9, 'download_mb': 457.3}
+rebuild after a code change
+  rebuild 1: 56.86s
+  rebuild 2: 58.14s
+  rebuild 3: 56.81s
+  rebuild 1: 0.62s
+  rebuild 2: 0.37s
+  rebuild 3: 0.41s
+  rebuild 1: 0.39s
+  rebuild 2: 0.45s
+  rebuild 3: 0.46s
+docker compose up to the first answer
+  up 1: 59.31s
+  up 2: 60.75s
+  up 3: 58.3s
+  up 1: 4.68s
+  up 2: 4.62s
+  up 3: 4.11s
+[measure] wrote evidence/measurements.json

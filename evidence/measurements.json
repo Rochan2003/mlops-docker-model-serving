@@ -1,0 +1,76 @@
+{
+  "measured": "2026-11-29",
+  "machine": {
+    "host": "macOS arm64",
+    "docker": "29.5.2",
+    "cpus": 10,
+    "docker_memory_gb": 7.8
+  },
+  "runs": 3,
+  "image_size": {
+    "course": {
+      "image": "course-lab:measure",
+      "disk_mb": 2913.2,
+      "download_mb": 1025.6
+    },
+    "course_slim_base": {
+      "image": "course-lab-slim:measure",
+      "disk_mb": 1936.9,
+      "download_mb": 692.7
+    },
+    "serve": {
+      "image": "iris-serve:latest",
+      "disk_mb": 274.3,
+      "download_mb": 80.6
+    },
+    "train": {
+      "image": "iris-train:latest",
+      "disk_mb": 1981.9,
+      "download_mb": 457.3
+    }
+  },
+  "rebuild_after_code_change_s": {
+    "course": {
+      "runs": [
+        56.86,
+        58.14,
+        56.81
+      ],
+      "median": 56.86
+    },
+    "course_deps_first": {
+      "runs": [
+        0.62,
+        0.37,
+        0.41
+      ],
+      "median": 0.41
+    },
+    "serve": {
+      "runs": [
+        0.39,
+        0.45,
+        0.46
+      ],
+      "median": 0.45
+    }
+  },
+  "up_to_first_answer_s": {
+    "course": {
+      "runs": [
+        59.31,
+        60.75,
+        58.3
+      ],
+      "median": 59.31
+    },
+    "serve": {
+      "runs": [
+        4.68,
+        4.62,
+        4.11
+      ],
+      "median": 4.62
+    }
+  }
+}
