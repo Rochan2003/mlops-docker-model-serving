@@ -1,0 +1,44 @@
+$ pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- ./.venv/bin/python3.12
+rootdir: .
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 34 items
+
+tests/test_app.py::test_health_reports_the_loaded_model PASSED           [  2%]
+tests/test_app.py::test_a_clear_setosa PASSED                            [  5%]
+tests/test_app.py::test_probabilities_add_up_to_one PASSED               [  8%]
+tests/test_app.py::test_a_batch_comes_back_in_order PASSED               [ 11%]
+tests/test_app.py::test_served_accuracy_matches_training PASSED          [ 14%]
+tests/test_app.py::test_the_page_loads PASSED                            [ 17%]
+tests/test_app.py::test_bad_requests_get_a_400[body0] PASSED             [ 20%]
+tests/test_app.py::test_bad_requests_get_a_400[body1] PASSED             [ 23%]
+tests/test_app.py::test_bad_requests_get_a_400[body2] PASSED             [ 26%]
+tests/test_app.py::test_bad_requests_get_a_400[body3] PASSED             [ 29%]
+tests/test_app.py::test_bad_requests_get_a_400[body4] PASSED             [ 32%]
+tests/test_app.py::test_bad_requests_get_a_400[body5] PASSED             [ 35%]
+tests/test_app.py::test_bad_requests_get_a_400[body6] PASSED             [ 38%]
+tests/test_app.py::test_bad_requests_get_a_400[body7] PASSED             [ 41%]
+tests/test_app.py::test_bad_requests_get_a_400[body8] PASSED             [ 44%]
+tests/test_app.py::test_unparseable_or_nan_input_gets_a_400[not json] PASSED [ 47%]
+tests/test_app.py::test_unparseable_or_nan_input_gets_a_400[{"instances": [[NaN, 3.5, 1.4, 0.2]]}] PASSED [ 50%]
+tests/test_app.py::test_a_missing_model_stops_startup PASSED             [ 52%]
+tests/test_containers.py::test_serving_image_has_no_tensorflow PASSED    [ 55%]
+tests/test_containers.py::test_training_image_does_have_tensorflow PASSED [ 58%]
+tests/test_containers.py::test_serving_image_is_a_fraction_of_the_training_image PASSED [ 61%]
+tests/test_containers.py::test_images_run_as_a_normal_user[iris-serve:latest] PASSED [ 64%]
+tests/test_containers.py::test_images_run_as_a_normal_user[iris-train:latest] PASSED [ 67%]
+tests/test_containers.py::test_serving_image_has_a_healthcheck PASSED    [ 70%]
+tests/test_containers.py::test_trainer_refuses_a_weak_model PASSED       [ 73%]
+tests/test_containers.py::test_training_twice_gives_the_same_model_file PASSED [ 76%]
+tests/test_containers.py::test_server_runs_locked_down_in_compose PASSED [ 79%]
+tests/test_containers.py::test_same_predictions_as_the_machine_that_recorded_them PASSED [ 82%]
+tests/test_evidence.py::test_every_timing_was_repeated PASSED            [ 85%]
+tests/test_evidence.py::test_serving_image_is_a_fraction_of_the_course_image PASSED [ 88%]
+tests/test_evidence.py::test_dropping_tensorflow_saves_more_than_the_slim_base PASSED [ 91%]
+tests/test_evidence.py::test_layer_order_alone_makes_rebuilds_fast PASSED [ 94%]
+tests/test_evidence.py::test_installing_at_build_time_makes_startup_fast PASSED [ 97%]
+tests/test_evidence.py::test_reference_predictions_cover_the_held_out_flowers PASSED [100%]
+
+============================= 34 passed in 15.40s ==============================
